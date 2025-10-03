@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semestre Sellor</title>
+  <link rel="icon" type="image/png" href="../img/logo1.png">
+  <link rel="stylesheet" href="../css/css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <a href="../index.html" class="menu-button">Planejadas x Extra</a>
+  <a href="eficiencia.html" class="menu-button">Eficiência</a>
+  <a href="proddev.html" class="menu-button">Produtividade Desenvolvimento</a>
+  <a href="prodprodutos.html" class="menu-button">Produtividade Produtos</a>
+  <a href="taskspike.html" class="menu-button active">Task x Spike</a>
+  <a href="pbispikebug.html" class="menu-button">Pbi x Spike x Bug</a>
+  <a href="bugs.html" class="menu-button">Bugs</a>
+</div>
+  <button class="seta esquerda" onclick="window.location.href='taskspike.html'"> &#8592;</button>
+<div class="content">
+  <div class="totais">
+    Task: 2731<br />
+    Spike: 861
+  </div>
+
+  <h1>Task x Spike por Trismestre </h1>
+  <canvas id="graficoStacked"></canvas>
+</div>
+
+<script>
+  const ctx = document.getElementById('graficoStacked').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [
+         '1° Trimestre', '2° Trimestre', '3° Trimestre'
+      ],
+      datasets: [
+        {
+          label: 'Task',
+          data: [880,995,856],
+          backgroundColor: 'rgba(54, 162, 235, 0.8)',
+          stack: 'stack1'
+        },
+        {
+          label: 'Spike',
+          data: [291,270,300],
+          backgroundColor: 'rgba(255, 159, 64, 0.9)',
+          stack: 'stack1'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: { color: '#000' }, // Ajustado para fundo claro
+          position: 'bottom'
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.dataset.label + ': ' + context.raw;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          stacked: true,
+          ticks: { color: '#000' },
+          grid: { display: false }
+        },
+        y: {
+          stacked: true,
+          ticks: { color: '#000' },
+          grid: { color: 'rgba(0,0,0,0.1)' },
+          title: {
+            display: true,
+            text: 'Quantidade',
+            color: '#000'
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

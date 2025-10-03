@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semestre Sellor</title>
+  <link rel="icon" type="image/png" href="../img/logo1.png">
+  <link rel="stylesheet" href="../css/css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+	  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  height: 100vh; /* altura fixa igual à altura da tela */
+  overflow: hidden; /* impede rolagem vertical */
+  background-color: var(--branco);
+      display: flex;
+    }
+
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;  /* centraliza verticalmente */
+      align-items: center;      /* centraliza horizontalmente */
+      padding: 20px;
+    }
+
+
+    .grafico-container {
+      width: 550px;   /* largura fixa */
+      height: 550px;  /* altura fixa para não amassar */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+
+
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <a href="../index.html" class="menu-button">Planejadas x Extra</a>
+  <a href="eficiencia.html" class="menu-button">Eficiência</a>
+  <a href="proddev.html" class="menu-button">Produtividade Desenvolvimento</a>
+  <a href="prodprodutos.html" class="menu-button">Produtividade Produtos</a>
+  <a href="taskspike.html" class="menu-button">Task x Spike</a>
+  <a href="pbispikebug.html" class="menu-button">Pbi x Spike x Bug</a>
+  <a href="bugs.html" class="menu-button active">Bugs</a>
+</div>
+ <button class="seta esquerda" onclick="window.location.href='bugs2.html'"> &#8592;</button>
+     <button class="seta direita" onclick="window.location.href='bugsmotivo2.html'"> &#8594;</button>
+<div class="content">
+
+  <h1>Bugs por Sistema (3° Trimestre)</h1>
+  
+  <div class="grafico-container">
+    <canvas id="graficoPizzaSistema"></canvas>
+  </div>
+</div>
+
+<script>
+  const ctx = document.getElementById('graficoPizzaSistema').getContext('2d');
+
+  const dadosPorSistema = {
+    CRM: 6,
+    JOB: 3,
+    Operacional: 4,
+    API: 4,
+    Portal: 3,
+    Serasa: 2
+  };
+
+  const total = Object.values(dadosPorSistema).reduce((a, b) => a + b, 0);
+
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: Object.keys(dadosPorSistema),
+      datasets: [{
+        data: Object.values(dadosPorSistema),
+        backgroundColor: [
+          '#36A2EB',
+          '#FFCE56',
+          '#4BC0C0',
+          '#9966FF',
+          '#FF6384',
+          '#8B0000'
+        ]
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false, // permite respeitar o container
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#000',
+            generateLabels: (chart) => {
+              const data = chart.data;
+              return data.labels.map((label, i) => {
+                const value = data.datasets[0].data[i];
+                const percentage = ((value / total) * 100).toFixed(1);
+                return {
+                  text: `${label}: ${value} (${percentage}%)`,
+                  fillStyle: data.datasets[0].backgroundColor[i],
+                  hidden: false,
+                  index: i
+                };
+              });
+            }
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              let value = context.raw;
+              let percent = ((value / total) * 100).toFixed(1);
+              return `${context.label}: ${value} bugs (${percent}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

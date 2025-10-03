@@ -1,0 +1,301 @@
+    :root {
+      --verde-escuro: #0d3c2c;
+      --amarelo-mostarda: #ddcc70;
+      --branco: #ffffff;
+      --texto-claro: #f0f0f0;
+    }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  height: 100vh; /* altura fixa igual à altura da tela */
+  overflow: hidden; /* impede rolagem vertical */
+  background-color: var(--branco);
+}
+
+.sidebar {
+  width: 250px;
+  height: 100vh; /* fixa a altura igual à tela */
+  background-color: var(--verde-escuro);
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-y: auto; /* permite rolar o menu se o conteúdo for maior */
+}
+
+.content {
+  flex-grow: 1;
+  height: 100vh; /* altura fixa igual à tela */
+  padding: 20px;
+  background-color: var(--verde-agua);
+  color: var(--verde-escuro);
+  overflow-y: auto; /* permite rolar o conteúdo se ele passar da tela */
+  box-sizing: border-box;
+}
+
+    .menu-button {
+      padding: 15px 25px;
+      color: var(--texto-claro);
+      text-align: left;
+      border: none;
+      background: none;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+	  text-decoration: none;
+
+    }
+
+    .menu-button:hover {
+      background-color: #154d3b;
+    }
+
+    .menu-button.active {
+      background-color: var(--amarelo-mostarda);
+      color: var(--verde-escuro);
+      font-weight: bold;
+    }
+
+ 
+	   .totais {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      text-align: right;
+      font-size: 16px;
+      font-weight: bold;
+      color: #004d40;
+      background-color: #f0f0f0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+	    margin-right : 70px;
+    }
+.titulo {
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.subtitulo {
+  margin-top: 40px;
+  font-size: 18px;
+  color: #222;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.card {
+  background-color: #c3f5de;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 20px;
+  width: 200px;
+  box-sizing: border-box;
+}
+
+.card h3 {
+  text-align: center;
+  margin: 0;
+  font-size: 28px;
+  color: #0b3d2e;
+}
+
+.card p {
+  text-align: center;
+  margin: 5px 0 0;
+  font-size: 16px;
+  color: #0b3d2e;
+}
+
+.resumo-total {
+  background-color: #0b3d2e;
+  color: white;
+}
+
+.resumo-total h3 {
+	color: #a8f1f1;
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+.resumo-total p {
+	color: #a8f1f1;
+  font-size: 18px;
+  margin: 0;
+}
+
+.box-verde {
+  background-color: #c3f5de;
+  color: #0b3d2e;
+}
+.card-sprint-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+}
+
+.card-sprint {
+  width: 100%;
+  border: 1px solid #333;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo {
+  background-color: #c3f5de;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #0b3d2e;
+}
+
+.rodape {
+  background-color: #0b3d2e;
+  padding: 20px; /* Aumentado para altura proporcional */
+  text-align: center;
+  color: #a8f1f1;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.posicao-fora {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.colocacao {
+  font-size: 16px;
+  font-weight: bold;
+  color: #0b3d2e;
+}
+
+.trofeu {
+  font-size: 24px;
+  margin-top: 5px;
+}
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .cards {
+        justify-content: center;
+      }
+    }
+	
+	 .seta {
+      position: absolute;
+      top: 20px;
+      background-color: transparent;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      padding: 10px;
+      transition: 0.3s;
+    }
+
+    .seta:hover {
+      color: #E26B0A;
+    }
+
+    .seta.esquerda {
+      left: 270px;
+    }
+
+    .seta.direita {
+      right: 20px;
+    }
+.content h1 {
+  text-align: center;
+}
+
+.content h {
+  text-align: center;
+}
+
+    /* Estilo extra para a nova seção de ranking */
+    .sprint-ranking-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .sprint-box {
+      border: 1px solid #cceee2;
+      width: 260px;
+	  
+    }
+
+    .sprint-header {
+      background-color: #c6f2e0;
+      padding: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #0b3b2e;
+    }
+
+    .sprint-footer {
+      background-color: #0b3b2e;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #aef2e0;
+    }
+
+    .ranking {
+      margin-top: 10px;
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      color: #0b3b2e;
+    }
+
+    .ranking .trophy {
+      font-size: 30px;
+      color: gold;
+    }
+	
+	.eficiencia-total {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  background-color: #f5f5f5;
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  text-align: right;
+  margin-right : 70px;
+}
+   .totaiss {
+      position: absolute;
+      top: 20px;
+      right: 70px;
+      text-align: right;
+      font-size: 16px;
+      font-weight: bold;
+      color: #004d40;
+      background-color: #f0f0f0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+	    margin-right : 70px;
+    }

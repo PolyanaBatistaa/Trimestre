@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+   <title>Semestre Sellor</title>
+  <link rel="icon" type="image/png" href="../img/logo1.png">
+  <link rel="stylesheet" href="../css/css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="sidebar">
+  <a href="../index.html" class="menu-button" onclick="selectButton(this)">Planejadas x Extra</a>
+  <a href="eficiencia.html" class="menu-button active" onclick="selectButton(this)">Eficiência</a>
+  <a href="proddev.html" class="menu-button" onclick="selectButton(this)">Produtividade Desenvolvimento</a>
+  <a href="prodprodutos.html" class="menu-button" onclick="selectButton(this)">Produtividade produtos</a>
+  <a href="taskspike.html" class="menu-button" onclick="selectButton(this)">Task x Spike</a>
+  <a href="pbispikebug.html" class="menu-button" onclick="selectButton(this)">Pbi x Spike x Bug</a>
+  <a href="bugs.html" class="menu-button" onclick="selectButton(this)">Bugs</a>
+</div>
+    <button class="seta direita" onclick="window.location.href='eficiencia2.html'">&#8594;</button>
+  <div class="content">
+  <div class="eficiencia-total">
+  <div><strong>Eficiência Total Extra:</strong> <span id="totalExtra">--</span>%</div>
+  <div><strong>Eficiência Total Planejada:</strong> <span id="totalPlanejada">--</span>%</div>
+</div>
+
+    <h1>Eficiência por Sprint (3° Trimestre) </h1>
+    <canvas id="graficoEficiencia"></canvas>
+  </div>
+
+  <script>
+    function selectButton(button) {
+      const buttons = document.querySelectorAll('.menu-button');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+    }
+
+  const extraData = [100.00, 100.00,100.00, 100.00,100.00,100.00];
+  const planejadaData = [100.00, 98.00, 98.00, 100.00, 100.00,100.00];
+
+  function calcularMedia(valores) {
+    const soma = valores.reduce((acc, val) => acc + val, 0);
+    return (soma / valores.length).toFixed(2);
+  }
+
+  document.getElementById('totalExtra').textContent = calcularMedia(extraData);
+  document.getElementById('totalPlanejada').textContent = calcularMedia(planejadaData);
+
+
+
+    const ctx = document.getElementById('graficoEficiencia').getContext('2d');
+    const graficoEficiencia = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [
+         'Sprint 130', 'Sprint 131', 'Sprint 132', 'Sprint 133', 'Sprint 134', 'Sprint 135', 'Sprint 136' 
+        ],
+        datasets: [
+          {
+            label: 'Eficiência Extra',
+            data: [100.00,100.00, 100.00,100.00, 100.00,100.00,100.00],
+            borderColor: '#0d3c2c',
+            backgroundColor: '#0d3c2c20',
+            tension: 0.3,
+            fill: true,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          },
+          {
+            label: 'Eficiência Planejada',
+            data: [100.00, 98.00, 98.00, 100.00, 100.00,100.00,100.00],
+            borderColor: '#ddcc70',
+            backgroundColor: '#ddcc7020',
+            tension: 0.3,
+            fill: true,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.dataset.label + ': ' + context.formattedValue + '%';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 105,
+            ticks: {
+              callback: function(value) {
+                return value + '%';
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

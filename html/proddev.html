@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semestre Sellor</title>
+  <link rel="icon" type="image/png" href="../img/logo1.png">
+  <link rel="stylesheet" href="../css/css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <a href="../index.html" class="menu-button" onclick="selectButton(this)">Planejadas x Extra</a>
+  <a href="eficiencia.html" class="menu-button " onclick="selectButton(this)">Eficiência</a>
+  <a href="proddev.html" class="menu-button active" onclick="selectButton(this)">Produtividade Desenvolvimento</a>
+  <a href="prodprodutos.html" class="menu-button" onclick="selectButton(this)">Produtividade produtos</a>
+  <a href="taskspike.html" class="menu-button" onclick="selectButton(this)">Task x Spike</a>
+  <a href="pbispikebug.html" class="menu-button" onclick="selectButton(this)">Pbi x Spike x Bug</a>
+  <a href="bugs.html" class="menu-button" onclick="selectButton(this)">Bugs</a>
+</div>
+    <button class="seta direita" onclick="window.location.href='proddev2.html'">&#8594;</button>
+
+<div class="content">
+  <h1>Produtividade por Sprint (3° Trimestre)</h1>
+  <canvas id="graficoProdutividade"></canvas>
+</div>
+
+<script>
+  function selectButton(button) {
+    const buttons = document.querySelectorAll('.menu-button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+  }
+
+  const ctx = document.getElementById('graficoProdutividade').getContext('2d');
+  const graficoProdutividade = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Srpint 130','Sprint 131', 'Sprint 132', 'Sprint 133', 'Sprint 134', 'Sprint 135', 'Sprint 136'],
+      datasets: [
+        {
+          label: 'Dias Efetivos',
+          data: [75, 61, 90, 90, 89, 80,90], // substitua pelos valores reais se tiver
+          backgroundColor: '#0d3c2c'
+        },
+        {
+          label: 'Entregas',
+          data: [114, 107, 126,132,123 ,140,111], // substitua pelos valores reais se tiver
+          backgroundColor: '#ddcc70'
+        },
+        {
+          label: 'Produtividade',
+          data: [
+		    1.52,
+            1.75, // Sprint 131 (175,41%)
+            1.40, // Sprint 132 (140,00%)
+            1.47, // Sprint 133 (146,67%)
+            1.38, // Sprint 134 (138,20%)
+            1.75,  // Sprint 135 (175,00%)
+			1.23
+          ],
+          type: 'line',
+          borderColor: '#004d40',
+          backgroundColor: '#004d4020',
+          yAxisID: 'y2',
+          tension: 0.3,
+          pointRadius: 5,
+          pointHoverRadius: 7
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
+      plugins: {
+        legend: {
+          position: 'bottom'
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              if (context.dataset.label === 'Produtividade') {
+                return context.dataset.label + ': ' + (context.raw * 100).toFixed(2) + '%';
+              } else {
+                return context.dataset.label + ': ' + context.raw;
+              }
+            }
+          }
+        }
+      },
+scales: {
+  y: {
+    beginAtZero: true,
+    max: 180, // força o eixo Y a ir até 320
+    title: {
+      display: true,
+      text: 'Quantidade'
+    }
+  },
+  y2: {
+    beginAtZero: true,
+    position: 'right',
+    grid: {
+      drawOnChartArea: false
+    },
+    title: {
+      display: true,
+      text: 'Produtividade (%)'
+    }
+  }
+}
+
+    }
+  });
+</script>
+
+</body>
+</html>

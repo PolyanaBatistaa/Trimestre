@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semestre Sellor</title>
+  <link rel="icon" type="image/png" href="../img/logo1.png">
+  <link rel="stylesheet" href="../css/css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <a href="../index.html" class="menu-button" onclick="selectButton(this)">Planejadas x Extra</a>
+  <a href="eficiencia.html" class="menu-button " onclick="selectButton(this)">Eficiência</a>
+  <a href="proddev.html" class="menu-button " onclick="selectButton(this)">Produtividade Desenvolvimento</a>
+  <a href="prodprodutos.html" class="menu-button active" onclick="selectButton(this)">Produtividade Produtos/ Suporte</a>
+  <a href="taskspike.html" class="menu-button" onclick="selectButton(this)">Task x Spike</a>
+  <a href="pbispikebug.html" class="menu-button" onclick="selectButton(this)">Pbi x Spike x Bug</a>
+  <a href="bugs.html" class="menu-button" onclick="selectButton(this)">Bugs</a>
+</div>
+
+<div class="content">
+    <button class="seta esquerda" onclick="window.location.href='sistemas.html'"> &#8592;</button>
+
+  <h1>Chamados por Serviço (Externo) </h1>
+  <canvas id="graficoChamados"></canvas>
+</div>
+
+<script>
+  function selectButton(button) {
+    const buttons = document.querySelectorAll('.menu-button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+  }
+
+  const ctx = document.getElementById('graficoChamados').getContext('2d');
+  const graficoChamados = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [
+        'Acesso ao Portal','Certificadora','Subida de Operação','Portal (Dúvidas)','Apresentação do Portal','Portal (Duvidas)','Homologação','Arquivos (Retorno, Remessa, Boleto e Xml)','Outros', 'API'
+      ],
+      datasets: [{
+        label: 'Quantidade de Chamados',
+        data: [
+         54,56,49,32,25,19,15,11,10,4],
+        backgroundColor: [
+          '#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#3F51B5',
+          '#009688', '#F44336', '#00BCD4', '#CDDC39', '#FFC107',
+          '#8BC34A', '#FF5722', '#795548', '#E91E63',
+          '#607D8B', '#AED581', '#BA68C8', '#90A4AE', '#FFB74D'
+        ]
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.dataset.label + ': ' + context.raw;
+            }
+          }
+        },
+        title: {
+          display: true,
+          text: 'Chamados por Tipo'
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: 'Quantidade de Chamados'
+          }
+        },
+        y: {
+          ticks: {
+            autoSkip: false
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

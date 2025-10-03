@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semestre Sellor</title>
+  <link rel="icon" type="image/png" href="../img/logo1.png">
+  <link rel="stylesheet" href="../css/css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <a href="../index.html" class="menu-button">Planejadas x Extra</a>
+  <a href="eficiencia.html" class="menu-button">Eficiência</a>
+  <a href="proddev.html" class="menu-button">Produtividade Desenvolvimento</a>
+  <a href="prodprodutos.html" class="menu-button">Produtividade Produtos</a>
+  <a href="taskspike.html" class="menu-button">Task x Spike</a>
+  <a href="pbispikebug.html" class="menu-button">Pbi x Spike x Bug</a>
+  <a href="bugs.html" class="menu-button active">Bugs</a>
+</div>
+
+<div class="content">
+    <button class="seta direita" onclick="window.location.href='bugs2.html'"> &#8594;</button>
+
+  <h1>Bugs por Sistemas e Sprint (3° Trimestre) </h1>
+  <canvas id="graficoSistemaSprint"></canvas>
+</div>
+
+<script>
+  const ctx = document.getElementById('graficoSistemaSprint').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Sprint 130', 'Sprint 131', 'Sprint 133', 'Sprint 134', 'Sprint 135', 'Sprint 136' ],
+      datasets: [
+        {
+          label: 'CRM',
+          data: [2,	1,	1,	1,	1,	0],
+          backgroundColor: '#36A2EB',
+          stack: 'stack1'
+        },
+        {
+          label: 'JOB',
+          data: [1,0,1,0,0,1],
+          backgroundColor: '#FFCE56',
+          stack: 'stack1'
+        },
+        {
+          label: 'Operacional',
+          data: [1,0,0,1,1,1],
+          backgroundColor: '#4BC0C0',
+          stack: 'stack1'
+        },
+        {
+          label: 'API',
+          data: [0,0,1,1,1,1],
+          backgroundColor: '#9966FF',
+          stack: 'stack1'
+        },
+		
+        {
+          label: 'Portal',
+          data: [1,0,1,1,0,0],
+          backgroundColor: '#FF6384',
+          stack: 'stack1'
+        },
+		{
+  label: 'Serasa',
+  data: [0,1,0,1,0,0], // apenas 1 ocorrência na última sprint
+  backgroundColor: '#8B0000',
+  stack: 'stack1'
+}
+
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { color: '#000' }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.dataset.label + ': ' + context.raw;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          stacked: true,
+          ticks: { color: '#000' },
+          grid: { display: false }
+        },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          ticks: { color: '#000' },
+          grid: { color: 'rgba(0,0,0,0.1)' },
+          title: {
+            display: true,
+            text: 'Quantidade de Registros',
+            color: '#000'
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

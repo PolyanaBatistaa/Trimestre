@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semestre Sellor</title>
+  <link rel="icon" type="image/png" href="img/logo1.png">
+  <link rel="stylesheet" href="css/css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .top-right-arrow {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: transparent;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .top-right-arrow:hover {
+      color: #E26B0A;
+    }
+  </style>
+</head>
+<body>
+
+
+
+<div class="sidebar">
+  <a href="../index.html" class="menu-button active" onclick="selectButton(this)">Planejadas x Extra</a>
+  <a href="html/eficiencia.html" class="menu-button" onclick="selectButton(this)">Eficiência</a>
+  <a href="html/proddev.html" class="menu-button" onclick="selectButton(this)">Produtividade Desenvolvimento</a>
+  <a href="html/prodprodutos.html" class="menu-button" onclick="selectButton(this)">Produtividade produtos</a>
+  <a href="html/taskspike.html" class="menu-button" onclick="selectButton(this)">Task x Spike</a>
+  <a href="html/pbispikebug.html" class="menu-button" onclick="selectButton(this)">Pbi x Spike x Bug</a>
+  <a href="html/bugs.html" class="menu-button" onclick="selectButton(this)">Bugs</a>
+</div>
+    <button class="seta direita" onclick="window.location.href='html/planejadaxextra2.html'">&#8594;</button>
+
+<div class="content">
+  <h1>Planejadas x Extra (Por Sprint 3° Trimestre)</h1>
+  <canvas id="grafico"></canvas>
+</div>
+
+<script>
+  function selectButton(button) {
+    const buttons = document.querySelectorAll('.menu-button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+  }
+
+  // Ação do botão de seta
+  function voltar() {
+    // Exemplo: volta para a página anterior
+    window.history.back();
+  }
+
+  const ctx = document.getElementById('grafico').getContext('2d');
+  const grafico = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [
+        'Sprint 131', 'Sprint 132', 'Sprint 133', 'Sprint 134', 'Sprint 135', 'Sprint 136'  ],
+      datasets: [
+        {
+          label: 'Planejadas',
+          data: [107,113,121,114,109,108],
+          backgroundColor: '#E26B0A'
+        },
+        {
+          label: 'Extra',
+          data: [8,19,12,11,20,1],
+          backgroundColor: '#0681E6'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom'
+        },
+        title: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

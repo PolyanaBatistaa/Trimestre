@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semestre Sellor</title>
+  <link rel="icon" type="image/png" href="../img/logo1.png">
+  <link rel="stylesheet" href="../css/css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="sidebar">
+  <a href="../index.html" class="menu-button">Planejadas x Extra</a>
+  <a href="eficiencia.html" class="menu-button">Eficiência</a>
+  <a href="proddev.html" class="menu-button">Produtividade Desenvolvimento</a>
+  <a href="prodprodutos.html" class="menu-button">Produtividade Produtos</a>
+  <a href="taskspike.html" class="menu-button">Task x Spike</a>
+  <a href="pbispikebug.html" class="menu-button active">Pbi x Spike x Bug</a>
+  <a href="bugs.html" class="menu-button">Bugs</a>
+</div>
+  <button class="seta direita" onclick="window.location.href='pbispikebug2.html'">&#8594;</button>
+<div class="content">
+  <div class="totaiss">
+    PBI: 207<br />
+    Spike: 78<br />
+    Bug: 21
+  </div>
+
+  <h1>PBI x Spike x Bug por Sprint (3° Trimestre)</h1>
+  <canvas id="graficoPBISpikeBug"></canvas>
+</div>
+
+<script>
+  const ctx = document.getElementById('graficoPBISpikeBug').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [
+        'Sprimt 130', 'Sprint 131','Sprimt 132', 'Sprint 133','Sprimt 134', 'Sprint 135', 'Sprint 136'
+      ],
+      datasets: [
+        {
+          label: 'PBI',
+          data: [31,35,	30,	33,	29,	29,	20],
+          backgroundColor: 'rgba(54, 162, 235, 0.8)', // azul
+          stack: 'stack1'
+        },
+        {
+          label: 'Spike',
+          data: [17,14,	6,	9,	9,	10,	13],
+          backgroundColor: 'rgba(255, 159, 64, 0.9)', // laranja
+          stack: 'stack1'
+        },
+        {
+          label: 'Bug',
+          data: [4,	2,	0,	5,	5,	4,	1],
+          backgroundColor: 'rgba(255, 99, 132, 0.9)', // vermelho
+          stack: 'stack1'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: { color: '#000' },
+          position: 'bottom'
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.dataset.label + ': ' + context.raw;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          stacked: true,
+          ticks: { color: '#000' },
+          grid: { display: false }
+        },
+        y: {
+          stacked: true,
+          ticks: { color: '#000' },
+          grid: { color: 'rgba(0,0,0,0.1)' },
+          title: {
+            display: true,
+            text: 'Quantidade',
+            color: '#000'
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

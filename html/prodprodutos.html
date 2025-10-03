@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semestre Sellor</title>
+  <link rel="icon" type="image/png" href="../img/logo1.png">
+  <link rel="stylesheet" href="../css/css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <a href="../index.html" class="menu-button" onclick="selectButton(this)">Planejadas x Extra</a>
+  <a href="eficiencia.html" class="menu-button " onclick="selectButton(this)">Eficiência</a>
+  <a href="proddev.html" class="menu-button " onclick="selectButton(this)">Produtividade Desenvolvimento</a>
+  <a href="prodprodutos.html" class="menu-button active" onclick="selectButton(this)">Produtividade Produtos/ Suporte</a>
+  <a href="taskspike.html" class="menu-button" onclick="selectButton(this)">Task x Spike</a>
+  <a href="pbispikebug.html" class="menu-button" onclick="selectButton(this)">Pbi x Spike x Bug</a>
+  <a href="bugs.html" class="menu-button" onclick="selectButton(this)">Bugs</a>
+</div>
+
+<div class="content">
+  <button class="seta direita" onclick="window.location.href='prodprodutos2.html'">&#8594;</button>
+  <h1>Produtividade por Sprint 3° Trimestre (Produtos e Suporte)</h1>
+  <canvas id="graficoProdutividade"></canvas>
+</div>
+
+<script>
+  function selectButton(button) {
+    const buttons = document.querySelectorAll('.menu-button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+  }
+
+  const ctx = document.getElementById('graficoProdutividade').getContext('2d');
+
+  const diasEfetivos = [34, 40, 39, 30, 34, 35];
+  const entregas = [78, 86, 88, 88, 120, 101];
+  const produtividade = [2.29, 2.15, 2.26, 2.93, 3.53, 2.89];
+
+  const graficoProdutividade = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [
+        'Sprint 131', 'Sprint 132', 'Sprint 133', 'Sprint 134', 'Sprint 135', 'Sprint 136'
+      ],
+      datasets: [
+        {
+          label: 'Dias Efetivos',
+          data: diasEfetivos,
+          backgroundColor: '#0d3c2c',
+          order: 1,
+          yAxisID: 'y'
+        },
+        {
+          label: 'Entregas',
+          data: entregas,
+          backgroundColor: '#ddcc70',
+          order: 1,
+          yAxisID: 'y'
+        },
+        {
+          label: 'Produtividade',
+          data: produtividade,
+          type: 'line',
+          borderColor: '#004d40',
+          backgroundColor: '#004d4020',
+          tension: 0.3,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          borderWidth: 3,
+          order: 99,
+          yAxisID: 'y2'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
+      plugins: {
+        legend: {
+          position: 'bottom'
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              if (context.dataset.label === 'Produtividade') {
+                return 'Produtividade: ' + context.raw.toFixed(2);
+              } else {
+                return context.dataset.label + ': ' + context.raw;
+              }
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 150, // escala para Quantidade
+          ticks: {
+            stepSize: 20
+          },
+          title: {
+            display: true,
+            text: 'Quantidade'
+          }
+        },
+        y2: {
+          beginAtZero: true,
+          max: 3.6, // escala adequada para produtividade (2 a 4)
+          position: 'right',
+          grid: {
+            drawOnChartArea: false
+          },
+          title: {
+            display: true,
+            text: 'Produtividade'
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
